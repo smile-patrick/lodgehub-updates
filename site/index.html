@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F8FF">
+<title>Lodge Hub · 宿舍水电门锁助手</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0B1B33; --ink2:#3F4F68; --ink3:#7A8AA3;
+  --blue:#2563EB; --blue2:#1E4FD6; --cyan:#22B8E6;
+  --bg:#F5F8FF; --card:#fff; --line:#E4ECF9;
+  --maxw:1440px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(1100px 720px at 88% -6%, rgba(47,107,240,.18), transparent 62%),
+    radial-gradient(900px 620px at -4% 22%, rgba(34,184,230,.14), transparent 60%),
+    radial-gradient(800px 600px at 50% 108%, rgba(139,92,246,.08), transparent 60%),
+    #F5F8FF;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
+/* ---------- top nav ---------- */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  background:rgba(245,248,255,.82);border-bottom:1px solid rgba(37,99,235,.08)}
+.nav{display:flex;align-items:center;gap:12px;height:72px}
+.logo-img{width:42px;height:42px;border-radius:13px;object-fit:cover;display:block;box-shadow:0 8px 20px rgba(47,107,240,.18),0 0 0 1px rgba(30,79,214,.10);background:#EDDBCA}
+.nav b{font-size:19px;letter-spacing:.3px}
+.nav nav{margin-left:auto;display:flex;gap:4px}
+.nav nav a{font-size:15px;color:var(--ink2);text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;transition:background .15s,color .15s}
+.nav nav a:hover{background:#E8F1FF;color:var(--blue2)}
+.nav .navdl{margin-left:14px;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 18px;border-radius:12px;background:linear-gradient(135deg,#2F6BF0,#1E4FD6);color:#fff;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 8px 18px rgba(30,79,214,.26)}
+/* ---------- hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:24px;
+  padding:70px 0 60px}
+.hero-l{position:relative;z-index:3}
+.pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid rgba(30,79,214,.16);color:var(--blue2);
+  font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(30,79,214,.09)}
+.pill i{width:9px;height:9px;border-radius:50%;background:#22C55E;display:block;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+h1.hero-title{font-size:78px;line-height:1.12;font-weight:900;letter-spacing:1px;margin-top:26px;color:var(--ink)}
+h1.hero-title .grad{background:linear-gradient(92deg,#1E5BFF 0%,#2F6BF0 42%,#22B8E6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.hero-title .sm{display:block;font-size:38px;font-weight:800;letter-spacing:1px;margin-top:10px;color:#334a6b;line-height:1.35}
+.lead{font-size:19px;color:var(--ink2);margin-top:22px;max-width:560px;line-height:1.75}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:16px;
+  font-size:17px;font-weight:800;text-decoration:none;border:none;cursor:pointer;transition:transform .12s,box-shadow .18s,background .15s}
+.btn:active{transform:scale(.975)}
+.btn.pri{background:linear-gradient(135deg,#2F6BF0 0%,#1E4FD6 100%);color:#fff;box-shadow:0 14px 30px rgba(30,79,214,.28)}
+.btn.pri:hover{box-shadow:0 18px 36px rgba(30,79,214,.36);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--blue2);border:1px solid rgba(30,79,214,.20);box-shadow:0 6px 16px rgba(30,79,214,.06)}
+.btn.ghost:hover{background:#F5F9FF}
+.btn svg{width:20px;height:20px}
+.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--ink3)}
+.meta b{color:var(--ink2);font-weight:700}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta .sep{width:1px;height:14px;background:#D5DFEF}
+/* hero right stage */
+.hero-r{position:relative;height:640px;z-index:2;overflow:hidden}
+.stage-glow{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(47,107,240,.30),rgba(34,184,230,.12) 55%,transparent 75%);filter:blur(6px)}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(47,107,240,.16);transform:translate(-50%,-50%)}
+.ring.r1{width:470px;height:470px}
+.ring.r2{width:350px;height:350px;border-color:rgba(47,107,240,.10)}
+.ring.r3{width:600px;height:600px;border-color:rgba(47,107,240,.06)}
+.dotgrid{position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(60,110,200,.20) 1.3px,transparent 1.3px);background-size:26px 26px;
+  mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 72%)}
+.phone-hero{position:absolute;left:50%;top:50%;width:292px;transform:translate(-50%,-50%) rotate(-5deg);z-index:6;
+  background:#0B0D12;border-radius:46px;padding:11px;
+  box-shadow:0 60px 100px -30px rgba(17,50,120,.45),0 26px 50px -16px rgba(17,50,120,.30),inset 0 0 0 2px #2A3040,0 0 0 8px rgba(255,255,255,.55)}
+.phone-hero img{display:block;width:100%;border-radius:36px}
+.phone-hero:before{content:"";position:absolute;left:50%;top:20px;width:78px;height:22px;margin-left:-39px;background:#0B0D12;border-radius:20px;z-index:9}
+/* floating cards */
+.fcard{position:absolute;z-index:8;display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:14px 20px 14px 14px;
+  box-shadow:0 24px 50px -18px rgba(17,50,120,.35),0 6px 16px rgba(17,50,120,.08)}
+.fcard .fic{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+.fcard .fic svg{width:26px;height:26px}
+.fcard .ft{display:flex;flex-direction:column;line-height:1.25}
+.fcard .ft b{font-size:16px;font-weight:800;color:#13233E}
+.fcard .ft span{font-size:12.5px;color:#6A7B94;margin-top:2px}
+.f1{left:0;top:72px;animation:float1 7s ease-in-out infinite}
+.f1 .fic{background:linear-gradient(135deg,#FFF0D6,#FFE2AE);color:#E58A00}
+.f2{right:0;top:120px;animation:float2 8s ease-in-out infinite}
+.f2 .fic{background:linear-gradient(135deg,#DFF4FF,#BDECFF);color:#139FD6}
+.f3{left:8px;bottom:100px;animation:float2 9s ease-in-out infinite}
+.f3 .fic{background:linear-gradient(135deg,#E4EBFF,#CFDCFF);color:#2F6BF0}
+.f4{right:6px;bottom:58px;animation:float1 8.5s ease-in-out infinite}
+.f4 .fic{background:linear-gradient(135deg,#E0F6E9,#C3EFD5);color:#16A05A}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(120,180,255,.85);z-index:7;opacity:.85}
+.sp1{left:16%;top:26%}.sp2{right:10%;top:42%;width:6px;height:6px}.sp3{left:22%;bottom:16%;width:10px;height:10px;opacity:.65}
+.badge-os{position:absolute;right:14px;top:6px;z-index:9;display:flex;gap:4px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border:1px solid rgba(47,107,240,.14);border-radius:999px;padding:5px}
+.badge-os span{font-size:11.5px;font-weight:700;color:#53647F;padding:3px 10px;border-radius:999px}
+.badge-os .on{background:#1E4FD6;color:#fff}
+/* ---------- stats strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:24px;
+  box-shadow:0 18px 46px -22px rgba(20,55,130,.22);overflow:hidden;margin-bottom:10px}
+.strip .it{padding:26px 28px;border-left:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.strip .it:first-child{border-left:none}
+.strip .it .ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.strip .it b{display:block;font-size:16px;font-weight:800;color:var(--ink)}
+.strip .it small{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px}
+/* ---------- section generic ---------- */
+section{padding:62px 0 6px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px}
+.sec-head h2{font-size:36px;font-weight:900;letter-spacing:.5px;line-height:1.2}
+.sec-head p{font-size:15px;color:var(--ink3);padding-bottom:5px}
+.sec-head .right{margin-left:auto;padding-bottom:5px}
+/* parent tabs (父级标签) */
+.ptabs{display:inline-flex;gap:4px;background:#E9EFFB;border:1px solid #DCE6F7;border-radius:14px;padding:4px}
+.ptabs button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:11px;border:none;background:transparent;color:#5A6C88;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.ptabs button.on{background:#fff;color:#1B3A8C;box-shadow:0 4px 12px rgba(20,55,130,.14)}
+.ptabs button svg{width:17px;height:17px}
+/* ---------- download panel ---------- */
+.dlbox{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 60px -28px rgba(20,55,130,.25);overflow:hidden}
+.dl-inner{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0}
+.dl-left{padding:36px 38px 34px;min-width:0}
+.os-title{display:flex;align-items:center;gap:12px}
+.os-title .oic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.os-title .oic svg{width:25px;height:25px}
+.os-title h3{font-size:24px;font-weight:900;letter-spacing:.3px}
+.os-title .cur{font-size:12px;font-weight:800;color:#128A4F;background:#E1F6EA;border-radius:999px;padding:3px 10px;margin-left:4px}
+.os-sub{font-size:13.5px;color:var(--ink3);margin-top:6px}
+.dl-btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.dl-btn{flex:1;min-width:230px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:16px;border:none;cursor:pointer;
+  font-size:17px;font-weight:900;letter-spacing:.2px;font-family:inherit;text-decoration:none;color:#fff;
+  background:linear-gradient(135deg,#2F6BF0,#1E4FD6);box-shadow:0 14px 28px rgba(30,79,214,.28);transition:transform .12s,box-shadow .16s}
+.dl-btn:hover{transform:translateY(-1px);box-shadow:0 18px 34px rgba(30,79,214,.36)}
+.dl-btn svg{width:21px;height:21px}
+.dl-btn.pcbtn{background:linear-gradient(135deg,#1B3F8F,#2563EB)}
+.dl-hint{font-size:12.5px;color:var(--ink3);margin-top:12px;line-height:1.7}
+.dl-hint b{color:#2A4E9C}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#41546F;background:#F2F6FD;border:1px solid #E2EAF8;border-radius:10px;padding:7px 12px}
+.chip svg{width:14px;height:14px;color:#2F6BF0}
+/* mirrors panel */
+.mirror-panel{background:#F7FAFF;border-left:1px solid var(--line);padding:36px 34px 32px;min-width:0}
+.mirror-panel h4{font-size:15px;font-weight:800;color:#21375C;display:flex;align-items:center;gap:8px}
+.mirror-panel h4 svg{width:17px;height:17px;color:#2F6BF0}
+.mirror-panel .mhint{font-size:12.5px;color:var(--ink3);margin-top:6px;line-height:1.7}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#fff;border:1px solid #DCE7F8;border-radius:14px;padding:11px 14px;text-decoration:none;
+  cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .12s;font-family:inherit;text-align:left}
+.mbtn:hover{border-color:#9DB9F5;box-shadow:0 10px 24px -10px rgba(30,79,214,.30);transform:translateY(-1px)}
+.mbtn b{font-size:13.5px;color:#1B3A8C;font-weight:800;display:flex;align-items:center;gap:6px}
+.mbtn b svg{width:13px;height:13px}
+.mbtn span{font-size:11.5px;color:#8191AA}
+.mbtn .best{font-size:10px;font-weight:800;color:#0E9F6E;background:#E1F6EA;border-radius:5px;padding:1px 5px;margin-left:4px}
+#dlStatus{margin-top:12px;font-size:12px;color:var(--ink3);min-height:18px}
+/* ---------- features ---------- */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px 22px;box-shadow:0 12px 32px -18px rgba(20,55,130,.18);transition:transform .16s,box-shadow .16s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 22px 44px -18px rgba(20,55,130,.28)}
+.feat .ic{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat .ic svg{width:26px;height:26px}
+.feat h3{font-size:18px;font-weight:800}
+.feat p{font-size:13.5px;color:var(--ink2);margin-top:7px;line-height:1.7}
+.fcompare{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;font-size:12px}
+.fcompare .old{color:#8a97ab;text-decoration:line-through}
+.fcompare .new{color:#128A4F;font-weight:800}
+/* ---------- screenshots gallery ---------- */
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.shotcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;text-align:center;box-shadow:0 12px 32px -18px rgba(20,55,130,.18)}
+.shotcard .frame{border-radius:22px;overflow:hidden;background:#0B0D12;padding:9px;box-shadow:0 16px 30px -18px rgba(17,50,120,.35)}
+.shotcard img{display:block;width:100%;border-radius:15px}
+.shotcard h3{font-size:16px;font-weight:800;margin-top:14px;color:#142544}
+.shotcard p{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.6}
+/* ---------- changelog ---------- */
+.logwrap{background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 60px -28px rgba(20,55,130,.22);padding:8px 34px}
+.logitem{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.logitem:first-child{border-top:none}
+.logver b{font-size:30px;font-weight:900;letter-spacing:.3px;color:var(--blue2);line-height:1.1}
+.logver .tag{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:800;color:#128A4F;background:#E1F6EA;border-radius:7px;padding:2px 8px;vertical-align:4px}
+.logver .tag.old{color:#8A96A8;background:#F0F3F8}
+.logver .dt{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.logbody{white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:#2B3B55;padding-top:2px}
+.logbody .lh{font-size:16px;font-weight:800;color:#142544;margin-bottom:4px}
+/* ---------- footer ---------- */
+footer{margin-top:60px;border-top:1px solid var(--line);padding:34px 0 46px;color:var(--ink3);font-size:13px}
+.footgrid{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.footgrid b{color:var(--ink2);font-size:15px}
+.footgrid a{color:var(--ink2);text-decoration:none;font-weight:600}
+.footgrid a:hover{color:var(--blue2)}
+.footgrid .sp{flex:1}
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .wrap{padding:0 26px}
+  h1.hero-title{font-size:60px}h1.hero-title .sm{font-size:36px}
+  .strip{grid-template-columns:1fr}.strip .it{border-left:none!important;border-bottom:1px solid var(--line)}
+  .dl-inner{grid-template-columns:1fr}.mirror-panel{border-left:none;border-top:1px solid var(--line)}
+  .feats{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:28px 0 30px}
+  .hero-r{height:520px;margin-top:6px}
+  .phone-hero{width:250px}
+  .fcard{padding:10px 14px 10px 10px;gap:9px}.fcard .fic{width:36px;height:36px;flex-basis:36px;border-radius:11px}.fcard .fic svg{width:20px;height:20px}
+  .fcard .ft b{font-size:13px}.fcard .ft span{font-size:11px}
+  .nav nav{display:none}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .sec-head .right{margin-left:0}
+  .logitem{grid-template-columns:1fr;gap:8px}
+  h1.hero-title{font-size:44px}h1.hero-title .sm{font-size:28px}
+  .lead{font-size:16px}
+  .wrap{padding:0 18px}
+}
+@media (max-width:560px){
+  .strip{grid-template-columns:1fr}.strip .it{border-left:none!important;border-bottom:1px solid var(--line)}
+  .feats,.shots{grid-template-columns:1fr}
+  .mg{grid-template-columns:1fr}
+  .dl-left,.mirror-panel{padding:24px 20px}
+  .hero-r{height:470px}.phone-hero{width:226px}
+  .nav .navdl{display:none}
+  .btn{width:100%}
+  .dl-btn{min-width:0}
+}
+
+/* 首屏加载占位：轻微呼吸，避免「读取中…」像卡死 */
+.skh{display:inline-block;height:12px;border-radius:6px;background:linear-gradient(90deg,#eef2f9 25%,#e2eaf6 50%,#eef2f9 75%);background-size:200% 100%;animation:skh 1.3s ease-in-out infinite;vertical-align:middle}
+@keyframes skh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+</style>
+<link rel="preload" as="image" href="/site/logo.png?v=4" fetchpriority="high">
+<link rel="preload" as="image" href="/site/water.jpg?v=4" fetchpriority="high">
+<link rel="preconnect" href="https://LodgeHub.wintool.cc">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <img class="logo-img" src="/site/logo.png?v=4" alt="Lodge Hub logo" width="42" height="42" fetchpriority="high" decoding="async"><b>Lodge Hub</b>
+      <nav>
+        <a href="#download">下载</a>
+        <a href="#features">功能</a>
+        <a href="#preview">截图</a>
+        <a href="#changelog">更新日志</a>
+      </nav>
+      <a class="navdl" href="#download">立即下载</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-l">
+      <div class="pill"><i></i><span id="heroVer">安卓 1.0.0 正式版 · Windows 同步</span></div>
+      <h1 class="hero-title">宿舍水电门锁<br><span class="grad">一屏全掌握</span><span class="sm">电费看得清 · 热水一键开<br>门锁更快</span></h1>
+      <div class="lead">宿舍里的电费、热水、门锁，一个 App 全搞定。信息看得懂、看得清楚，操作比学校原版快得多——新水表宿舍也能用，Windows 与安卓同步更新。</div>
+      <div class="actions">
+        <a class="btn pri" id="heroAndroid" href="/dl/apk/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+          <span id="heroAndroidTxt">安卓版下载（APK）</span>
+        </a>
+        <a class="btn ghost" id="heroPc" href="/dl/exe/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5l8-1.2v7.4H3zM13 4.1l8-1.2v8.8h-8zM3 13.1h8v7.4l-8-1.2zM13 13.1h8v8.8l-8-1.2z"/></svg>
+          <span id="heroPcTxt">Windows 版下载（.exe）</span>
+        </a>
+      </div>
+      <div class="meta" id="heroMeta"></div>
+    </div>
+    <div class="hero-r">
+      <div class="dotgrid"></div>
+      <div class="stage-glow"></div>
+      <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
+      <div class="phone-hero"><img src="/site/water.jpg?v=4" alt="Lodge Hub 热水页" width="292" height="650" fetchpriority="high" decoding="async"></div>
+      <div class="fcard f1"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div class="ft"><b>电费 · 看得清</b><span>余额 · 日均 · 趋势</span></div></div>
+      <div class="fcard f2"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></div><div class="ft"><b>热水 · 一键开</b><span>省去繁琐步骤</span></div></div>
+      <div class="fcard f3"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="ft"><b>门锁 · 更快</b><span>动态密码 · 蓝牙开锁</span></div></div>
+      <div class="fcard f4"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></div><div class="ft"><b>自动登录 · 省心</b><span>打开就进 · token 自动续</span></div></div>
+            <span class="spark sp1"></span><span class="spark sp2"></span><span class="spark sp3"></span>
+      <div class="badge-os"><span class="on">Android</span><span>Windows</span></div>
+    </div>
+  </div>
+
+  <!-- stats strip -->
+  <div class="strip">
+    <div class="it"><div class="ic" style="background:linear-gradient(135deg,#FFF0D6,#FFE2AE);color:#E58A00"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div><b>电费 · 看得清</b><small>余额 / 日均 / 趋势 一目了然</small></div></div>
+    <div class="it"><div class="ic" style="background:linear-gradient(135deg,#DFF4FF,#BDECFF);color:#139FD6"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></div><div><b>热水 · 一键开</b><small>进软件点一下就出水</small></div></div>
+    <div class="it"><div class="ic" style="background:linear-gradient(135deg,#E4EBFF,#CFDCFF);color:#2F6BF0"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>门锁 · 更快</b><small>动态密码 / 蓝牙开锁</small></div></div>
+    <div class="it"><div class="ic" style="background:linear-gradient(135deg,#E8E5FF,#D6D0FF);color:#6D5AE6"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/><path d="M17 3.5l2 1"/></svg></div><div><b>自动登录 · 省心</b><small>打开就进，token 自动续</small></div></div>
+  </div>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section id="download">
+    <div class="sec-head">
+      <h2>下载</h2><p>安卓 / Windows 双端 · 版本同步</p>
+      <div class="right"><div class="ptabs" id="dlTabs">
+        <button class="on" data-os="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>安卓</button>
+        <button data-os="pc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5.5l8-1.2v7.4H3zM13 4.1l8-1.2v8.8h-8zM3 13.1h8v7.4l-8-1.2zM13 13.1h8v8.8l-8-1.2z"/></svg>Windows</button>
+      </div></div>
+    </div>
+    <div class="dlbox">
+      <div class="dl-inner">
+        <div class="dl-left">
+          <div class="os-title">
+            <div class="oic" id="osIcon"></div>
+            <h3 id="osTitle">安卓版</h3><span class="cur" id="osCur">最新</span>
+          </div>
+          <div class="os-sub" id="osSub">正在读取版本…</div>
+          <div class="dl-btn-row">
+            <a class="dl-btn" id="dlBtn" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+              <span id="dlBtnTxt">下载</span>
+            </a>
+          </div>
+          <div class="dl-hint" id="dlHint"></div>
+          <div class="chips" id="dlChips"></div>
+        </div>
+        <div class="mirror-panel">
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>选择下载线路</h4>
+          <div class="mhint">如果某个线路慢，换一个试试 —— 都指向同一个安装包。</div>
+          <div class="mg" id="mirrorGrid"><div class="mb" style="color:#8191AA;font-size:13px">读取中…</div></div>
+          <div id="dlStatus"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section id="features">
+    <div class="sec-head"><h2>为什么用 Lodge Hub</h2><p>比学校原版更快、更清楚</p></div>
+    <div class="feats">
+      <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#FFF0D6,#FFE2AE);color:#E58A00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>电费看得清</h3><p>余额、日均用量、按次 / 按天趋势，一张图看明白今天用了多少、还剩多少。不用一层层翻。</p><div class="fcompare"><span class="old">学校原版：数字散、要自己换算</span><span class="new">我们：一屏看懂</span></div></div>
+      <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#DFF4FF,#BDECFF);color:#139FD6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></div><h3>热水一键开</h3><p>学校的开水步骤太繁琐；这里进软件点一下就开，水控机自动出水，用完点一下关。</p><div class="fcompare"><span class="old">学校原版：步骤多、入口深</span><span class="new">我们：点一下</span></div></div>
+      <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#E4EBFF,#CFDCFF);color:#2F6BF0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>门锁更快</h3><p>打开就能看动态密码，一点蓝牙开锁。不用找钥匙、不用绕路。</p><div class="fcompare"><span class="old">学校原版：层层点进去</span><span class="new">我们：一步到锁</span></div></div>
+      <div class="feat"><div class="ic" style="background:linear-gradient(135deg,#E8E5FF,#D6D0FF);color:#6D5AE6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/><circle cx="18" cy="5" r="2"/></svg></div><h3>自动登录更省心</h3><p>打开 App 自动登录，token 过期自动续；记住账号密码不用每次输入。没有复杂步骤。</p><div class="fcompare"><span class="old">学校原版：步步验证、层层跳转</span><span class="new">我们：打开就能用</span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= PREVIEW ================= -->
+  <section id="preview">
+    <div class="sec-head"><h2>界面预览</h2><p>真实截图 · 安卓</p></div>
+    <div class="shots">
+      <div class="shotcard"><div class="frame"><img src="/site/shot_elec.jpg?v=4" loading="lazy" decoding="async" width="390" height="844" alt="电表页"></div><h3>电表</h3><p>余额 · 用量 · 趋势</p></div>
+      <div class="shotcard"><div class="frame"><img src="/site/water.jpg?v=4" alt="热水页" loading="lazy" decoding="async" width="390" height="844"></div><h3>热水</h3><p>今日剩余 · 配额 · 记录</p></div>
+      <div class="shotcard"><div class="frame"><img src="/site/shot_lock.jpg?v=4" loading="lazy" decoding="async" width="390" height="844" alt="门锁页"></div><h3>门锁</h3><p>动态密码 · 蓝牙开锁</p></div>
+      <div class="shotcard"><div class="frame"><img src="/site/shot_me.jpg?v=4" loading="lazy" decoding="async" width="390" height="844" alt="我的页面"></div><h3>我的</h3><p>自动登录 · 个人资料</p></div>
+    </div>
+  </section>
+
+  <!-- ================= CHANGELOG ================= -->
+  <section id="changelog">
+    <div class="sec-head"><h2>更新日志</h2><p>正式版 · 按版本从新到旧</p></div>
+    <div class="logwrap" id="changelogList"><div class="logbody" style="color:#8A96A8">读取中…</div></div>
+  </section>
+
+  <footer>
+    <div class="footgrid">
+      <b>Lodge Hub</b>
+      <span>个人独立开发的非商业宿舍小工具 · 非学校官方软件</span>
+      <span class="sp"></span>
+      <span>仅限本人账号与本人设备使用</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(ts){ if(!ts) return '—'; var d=new Date(ts), p=function(n){return String(n).padStart(2,'0');}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()); }
+function fmtSize(n){ if(!n) return '—'; return (n/1048576).toFixed(2)+' MB'; }
+function fmtBytes(n){ if(!n) return '—'; return Number(n).toLocaleString() + ' 字节'; }
+var DATA = null;           /* { current, currentPc, history } */
+var OS = 'android';
+
+var ICONS = {
+  android: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>',
+  pc: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5l8-1.2v7.4H3zM13 4.1l8-1.2v8.8h-8zM3 13.1h8v7.4l-8-1.2zM13 13.1h8v8.8l-8-1.2z"/></svg>'
+};
+var ICON_BG = { android:'background:linear-gradient(135deg,#2F6BF0,#22B8E6)', pc:'background:linear-gradient(135deg,#1B3F8F,#2563EB)' };
+
+function renderDownload(){
+  if(!DATA) return;
+  var c = OS === 'pc' ? DATA.currentPc : DATA.current;
+  var title = OS === 'pc' ? 'Windows 版' : '安卓版';
+  document.getElementById('osTitle').textContent = title;
+  document.getElementById('osIcon').style.cssText = ICON_BG[OS];
+  document.getElementById('osIcon').innerHTML = ICONS[OS];
+  document.getElementById('dlBtn').className = 'dl-btn' + (OS === 'pc' ? ' pcbtn' : '');
+  document.querySelectorAll('#dlTabs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-os') === OS); });
+
+  if(!c){
+    document.getElementById('osSub').textContent = '该平台暂无已发布版本';
+    document.getElementById('dlBtn').style.opacity = '.45';
+    document.getElementById('dlBtn').style.pointerEvents = 'none';
+    document.getElementById('dlBtnTxt').textContent = '暂未发布';
+    document.getElementById('dlHint').innerHTML = '';
+    document.getElementById('dlChips').innerHTML = '';
+    document.getElementById('mirrorGrid').innerHTML = '<div class="mb" style="color:#8191AA;font-size:13px">该平台还没有可下载的版本</div>';
+    document.getElementById('dlStatus').textContent = '';
+    document.getElementById('osCur').style.display = 'none';
+    return;
+  }
+  document.getElementById('osCur').style.display = '';
+  document.getElementById('osCur').textContent = 'v' + c.version;
+  document.getElementById('osSub').textContent = '发布于 ' + fmtDate(c.at) + ' · ' + fmtSize(c.size) + '（' + fmtBytes(c.size) + '）' + (c.force ? ' · 强制更新' : '');
+  document.getElementById('dlBtn').style.opacity = '';
+  document.getElementById('dlBtn').style.pointerEvents = '';
+  document.getElementById('dlBtn').href = c.download;
+  document.getElementById('dlBtnTxt').textContent = (OS === 'pc' ? '下载 Windows 安装包（.exe）' : '下载安卓安装包（APK）');
+  document.getElementById('dlBtn').setAttribute('download', OS === 'pc' ? ('LodgeHub-' + c.version + '.exe') : ('LodgeHub-' + c.version + '.apk'));
+  document.getElementById('dlHint').innerHTML = c.sha256
+    ? 'SHA-256：<b style="font-family:Consolas,monospace;font-size:11.5px;font-weight:500">' + esc(c.sha256) + '</b><br>只保留当前版本下载；发布新版本后旧版本链接会全部失效。'
+    : '只保留当前版本下载；发布新版本后旧版本链接会全部失效。';
+  var chips = '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>直连下载</span>';
+  if(OS === 'pc') chips += '<span class="chip">Windows 10 / 11 · 64 位</span><span class="chip">覆盖安装保留登录</span>';
+  else chips += '<span class="chip">Android 7.0+</span><span class="chip">覆盖安装保留登录</span>';
+  document.getElementById('dlChips').innerHTML = chips;
+
+  /* mirror buttons: no raw URL shown, only button labels */
+  var ms = c.mirrors || [];
+  var names = [];
+  for(var i=0;i<ms.length;i++){
+    var m = ms[i]; var host=(m.match(/^https?:\/\/([^\/]+)/)||[])[1] || ('线路 ' + (i+1));
+    var label = '线路 ' + (i+1);
+    if(/ghfast\.top/.test(m)) label = '加速线路 ' + (i+1);
+    else if(/gh-proxy/.test(m)) label = (i===0 ? '加速线路 1（优选）' : '加速线路 ' + (i+1));
+    else if(/github\.com/.test(m)) label = 'GitHub 官方直连';
+    names.push({label:label, hint:(host.split('.')[0] || '线路') + ' 通道', url:m});
+  }
+  var g='';
+  for(var k=0;k<names.length;k++){
+    g += '<button class="mbtn" data-url="' + esc(names[k].url) + '" data-txt="' + esc(names[k].label) + '">'
+       +   '<b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>' + esc(names[k].label) + (k===0 ? '<span class="best">推荐</span>' : '') + '</b>'
+       +   '<span>' + esc(names[k].hint) + '</span>'
+       + '</button>';
+  }
+  if(!g) g = '<div class="mb" style="color:#8191AA;font-size:13px">暂无加速线路，可用上面的直连下载</div>';
+  document.getElementById('mirrorGrid').innerHTML = g;
+  document.querySelectorAll('#mirrorGrid .mbtn').forEach(function(b){
+    b.onclick = function(){
+      var u = b.getAttribute('data-url');
+      document.getElementById('dlStatus').textContent = '已选择「' + b.getAttribute('data-txt') + '」，开始下载…';
+      /* trigger download via hidden anchor */
+      var a=document.createElement('a'); a.href=u; a.download=''; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ document.getElementById('dlStatus').textContent = '已开始下载 · ' + b.getAttribute('data-txt'); }, 600);
+    };
+  });
+
+  /* 主下载按钮自动测速：并发测每条线路（Range 请求前 256KB），取最快；都失败则保留直连 */
+  startSpeedTest(c);
+}
+
+/* ---------- 线路测速 ---------- */
+var __speedCache = {};   /* url -> {ms, speed, at} */
+function startSpeedTest(c){
+  var btn = document.getElementById('dlBtn');
+  var st = document.getElementById('dlStatus');
+  if(!c) return;
+  var urls = (c.mirrors && c.mirrors.length) ? c.mirrors.slice() : [];
+  var direct = c.download || ('/dl/apk/' + c.version);
+  if(!urls.length){ st.textContent = ''; return; }
+  var token = (window.__stToken || 0) + 1; window.__stToken = token;
+  st.textContent = '正在测速，自动选择最快线路…';
+  btn.style.opacity = '.75';
+
+  var results = [], finished = 0, bestSoFar = null;
+  function applyBest(best){
+    if(window.__stToken !== token || !best) return;
+    var label = '线路';
+    document.querySelectorAll('#mirrorGrid .mbtn').forEach(function(b){
+      var hit = b.getAttribute('data-url') === best.url;
+      if(hit) label = b.getAttribute('data-txt');
+      b.classList.toggle('bestbtn', hit);
+    });
+    btn.href = best.url; btn.style.opacity = '';
+    st.textContent = '已自动测速：' + label + ' 最快（约 ' + best.speed + ' KB/s），点下载即用它';
+    var bs = document.querySelectorAll('#mirrorGrid .mbtn');
+    for(var i=0;i<bs.length;i++){
+      var isBest = bs[i].getAttribute('data-url') === best.url;
+      var badge = bs[i].querySelector('.best');
+      if(isBest){ if(!badge){ var b=document.createElement('span'); b.className='best'; b.textContent='最快'; var h=bs[i].querySelector('b'); if(h) h.appendChild(b); } else badge.textContent='最快'; }
+      else if(badge){ badge.remove(); }
+    }
+  }
+  function done(){
+    finished++;
+    if(finished < urls.length) return;
+    if(window.__stToken !== token) return;
+    if(!bestSoFar){ btn.href = direct; btn.style.opacity=''; st.textContent='测速失败，已使用默认线路'; }
+    else applyBest(bestSoFar);
+  }
+  function probe(url){
+    var t0 = performance.now(), timer = null, settled = false;
+    try{
+      var ctl = new AbortController();
+      timer = setTimeout(function(){ try{ctl.abort();}catch(e){} }, 8000);
+      fetch(url, { method:'GET', headers:{ 'Range':'bytes=0-131071' }, cache:'no-store', signal:ctl.signal })
+        .then(function(r){
+          if(!r.ok && r.status !== 206){ clearTimeout(timer); throw new Error('http ' + r.status); }
+          return r.arrayBuffer();
+        }).then(function(buf){
+          clearTimeout(timer); settled = true;
+          var ms = Math.max(1, performance.now() - t0);
+          var res = { url:url, ms: Math.round(ms), bytes: buf.byteLength, speed: Math.round(buf.byteLength / ms * 1000 / 1024) };
+          results.push(res);
+          if(!bestSoFar || res.speed > bestSoFar.speed){ bestSoFar = res; applyBest(bestSoFar); }   /* 谁好就先用谁，不等全部结束 */
+          done();
+        }).catch(function(){ clearTimeout(timer); done(); });
+    }catch(e){ if(timer) clearTimeout(timer); done(); }
+  }
+  urls.forEach(probe);
+}
+
+(function load(){
+  /* 先把上次的版本信息从本地缓存里铺出来（秒开），再后台拉最新 */
+  var cached = null;
+  try{ cached = JSON.parse(localStorage.getItem('lh_site_ver') || 'null'); }catch(e){}
+  if(cached && cached.current){ applyData(cached, true); }
+  function applyData(j, isCached){
+    if(!j || !j.current){
+      document.getElementById('heroVer').textContent = '暂无已发布版本';
+      document.getElementById('heroMeta').textContent = '还没有发布版本';
+      document.getElementById('osSub').textContent = '该平台暂无已发布版本';
+      DATA={current:null,currentPc:null,history:[]}; renderDownload(); renderLog(); return;
+    }
+    DATA = j;
+    var c=j.current, cp=j.currentPc;
+    document.getElementById('heroVer').textContent = '安卓 ' + c.version + ' 正式版' + (cp && cp.version === c.version ? ' · Windows 同步' : (cp ? ' · Windows ' + cp.version : ''));
+    document.getElementById('heroAndroid').href = c.download || ('/dl/apk/' + c.version);
+    document.getElementById('heroAndroidTxt').textContent = '安卓版下载 ' + c.version + '（APK）';
+    if(cp){ document.getElementById('heroPc').style.display=''; document.getElementById('heroPc').href=cp.download||('/dl/exe/'+cp.version); document.getElementById('heroPcTxt').textContent='Windows 版下载 ' + cp.version + '（.exe）'; }
+    else { document.getElementById('heroPc').style.display='none'; }
+    document.getElementById('heroMeta').innerHTML = '<span>发布于 <b>' + fmtDate(c.at) + '</b></span><span class="sep"></span><span>大小 <b>' + fmtSize(c.size) + '</b></span><span class="sep"></span><span>最低可用 <b>' + esc(c.minVersion || '—') + '</b></span><span class="sep"></span><span>平台 <b>Android' + (cp ? ' · Windows' : '') + '</b></span>' + (isCached ? '<span class="sep"></span><span style="color:#9aa7b8">显示的是缓存，正在刷新…</span>' : '');
+    renderDownload();
+    renderLog();
+  }
+  var tries = 0;
+  function pull(){
+    tries++;
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var to = setTimeout(function(){ try{ if(ctl) ctl.abort(); }catch(e){} }, 9000);
+    fetch('/site/version', { cache:'no-store', signal: ctl ? ctl.signal : undefined }).then(function(r){ clearTimeout(to); return r.json(); }).then(function(j){
+      if(j && j.ok && j.current){
+        try{ localStorage.setItem('lh_site_ver', JSON.stringify(j)); }catch(e){}
+        applyData(j, false);
+      } else if(!cached){ applyData(j, false); }
+    }).catch(function(e){
+      clearTimeout(to);
+      if(tries < 2){ setTimeout(pull, 800); return; }   /* 重试一次 */
+      if(!cached){
+        document.getElementById('heroMeta').textContent = '版本信息读取失败：' + e.message;
+        document.getElementById('osSub').textContent = '版本信息读取失败，请刷新重试';
+      }
+    });
+  }
+  pull();
+  document.querySelectorAll('#dlTabs button').forEach(function(b){
+    b.onclick = function(){ OS = b.getAttribute('data-os'); renderDownload(); };
+  });
+})();
+
+function renderLog(){
+  var host=document.getElementById('changelogList');
+  var hist=(DATA && DATA.history) || [];
+  if(!hist.length){ host.innerHTML='<div class="logbody" style="color:#8A96A8">暂无更新日志</div>'; return; }
+  var h='';
+  hist.forEach(function(x){
+    var cur = (DATA.current && x.version === DATA.current.version) || (DATA.currentPc && x.version === DATA.currentPc.version);
+    var log = esc(x.changelog || '（暂无更新日志）');
+    var lines = log.split('\n');
+    var first = lines.shift();
+    h += '<div class="logitem"><div class="logver"><b>v' + esc(x.version) + '</b>' + (cur ? '<span class="tag">当前</span>' : '<span class="tag old">旧版</span>') + '<div class="dt">' + fmtDate(x.at) + ' · ' + fmtSize(x.size) + '</div></div>'
+       + '<div class="logbody"><div class="lh">' + first + '</div>' + lines.join('\n').replace(/^\n+/,'') + '</div></div>';
+  });
+  host.innerHTML=h;
+}
+</script>
+</body>
+</html>
