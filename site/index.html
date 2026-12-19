@@ -30,7 +30,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;
 header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
   background:rgba(245,248,255,.82);border-bottom:1px solid rgba(37,99,235,.08)}
 .nav{display:flex;align-items:center;gap:12px;height:72px}
-.logo-img{width:42px;height:42px;border-radius:13px;object-fit:cover;display:block;box-shadow:0 8px 20px rgba(47,107,240,.18),0 0 0 1px rgba(30,79,214,.10);background:#EDDBCA}
+.logo-img{width:42px;height:42px;border-radius:13px;object-fit:cover;height:auto;display:block;box-shadow:0 8px 20px rgba(47,107,240,.18),0 0 0 1px rgba(30,79,214,.10);background:#EDDBCA}
 .nav b{font-size:19px;letter-spacing:.3px}
 .nav nav{margin-left:auto;display:flex;gap:4px}
 .nav nav a{font-size:15px;color:var(--ink2);text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;transition:background .15s,color .15s}
@@ -75,7 +75,7 @@ h1.hero-title .sm{display:block;font-size:38px;font-weight:800;letter-spacing:1p
 .phone-hero{position:absolute;left:50%;top:50%;width:292px;transform:translate(-50%,-50%) rotate(-5deg);z-index:6;
   background:#0B0D12;border-radius:46px;padding:11px;
   box-shadow:0 60px 100px -30px rgba(17,50,120,.45),0 26px 50px -16px rgba(17,50,120,.30),inset 0 0 0 2px #2A3040,0 0 0 8px rgba(255,255,255,.55)}
-.phone-hero img{display:block;width:100%;border-radius:36px}
+.phone-hero img{display:block;width:100%;border-radius:36px;height:auto}
 .phone-hero:before{content:"";position:absolute;left:50%;top:20px;width:78px;height:22px;margin-left:-39px;background:#0B0D12;border-radius:20px;z-index:9}
 /* floating cards */
 .fcard{position:absolute;z-index:8;display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -172,7 +172,7 @@ section{padding:62px 0 6px}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .shotcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;text-align:center;box-shadow:0 12px 32px -18px rgba(20,55,130,.18)}
 .shotcard .frame{border-radius:22px;overflow:hidden;background:#0B0D12;padding:9px;box-shadow:0 16px 30px -18px rgba(17,50,120,.35)}
-.shotcard img{display:block;width:100%;border-radius:15px}
+.shotcard img{display:block;width:100%;height:auto;border-radius:15px}
 .shotcard h3{font-size:16px;font-weight:800;margin-top:14px;color:#142544}
 .shotcard p{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.6}
 /* ---------- changelog ---------- */
@@ -229,8 +229,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 .skh{display:inline-block;height:12px;border-radius:6px;background:linear-gradient(90deg,#eef2f9 25%,#e2eaf6 50%,#eef2f9 75%);background-size:200% 100%;animation:skh 1.3s ease-in-out infinite;vertical-align:middle}
 @keyframes skh{0%{background-position:200% 0}100%{background-position:-200% 0}}
 </style>
-<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/logo.png" fetchpriority="high">
-<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/water.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/logo.png" fetchpriority="high">
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/water.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://LodgeHub.wintool.cc">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
@@ -239,7 +239,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:34px 0 46px;colo
 <header>
   <div class="wrap">
     <div class="nav">
-      <img class="logo-img" src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/logo.png" alt="Lodge Hub logo" width="42" height="42" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/site/logo.png"><b>Lodge Hub</b>
+      <img class="logo-img" src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/logo.png" alt="Lodge Hub logo" width="42" height="42" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/site/logo.png"><b>Lodge Hub</b>
       <nav>
         <a href="#download">下载</a>
         <a href="#features">功能</a>
@@ -274,7 +274,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:34px 0 46px;colo
       <div class="dotgrid"></div>
       <div class="stage-glow"></div>
       <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
-      <div class="phone-hero"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/water.jpg" alt="Lodge Hub 热水页" width="292" height="650" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/site/water.jpg"></div>
+      <div class="phone-hero"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/water.jpg" alt="Lodge Hub 热水页" width="292" height="650" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='/site/water.jpg"></div>
       <div class="fcard f1"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><div class="ft"><b>电费 · 看得清</b><span>余额 · 日均 · 趋势</span></div></div>
       <div class="fcard f2"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></div><div class="ft"><b>热水 · 一键开</b><span>省去繁琐步骤</span></div></div>
       <div class="fcard f3"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="ft"><b>门锁 · 更快</b><span>动态密码 · 蓝牙开锁</span></div></div>
@@ -343,10 +343,10 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:34px 0 46px;colo
   <section id="preview">
     <div class="sec-head"><h2>界面预览</h2><p>真实截图 · 安卓</p></div>
     <div class="shots">
-      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/shot_elec.jpg" loading="lazy" decoding="async" width="390" height="844" alt="电表页" onerror="this.onerror=null;this.src='/site/shot_elec.jpg"></div><h3>电表</h3><p>余额 · 用量 · 趋势</p></div>
-      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/water.jpg" alt="热水页" loading="lazy" decoding="async" width="390" height="844" onerror="this.onerror=null;this.src='/site/water.jpg"></div><h3>热水</h3><p>今日剩余 · 配额 · 记录</p></div>
-      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/shot_lock.jpg" loading="lazy" decoding="async" width="390" height="844" alt="门锁页" onerror="this.onerror=null;this.src='/site/shot_lock.jpg"></div><h3>门锁</h3><p>动态密码 · 蓝牙开锁</p></div>
-      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@main/site/shot_me.jpg" loading="lazy" decoding="async" width="390" height="844" alt="我的页面" onerror="this.onerror=null;this.src='/site/shot_me.jpg"></div><h3>我的</h3><p>自动登录 · 个人资料</p></div>
+      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/shot_elec.jpg" loading="lazy" decoding="async" width="390" height="844" alt="电表页" onerror="this.onerror=null;this.src='/site/shot_elec.jpg"></div><h3>电表</h3><p>余额 · 用量 · 趋势</p></div>
+      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/water.jpg" alt="热水页" loading="lazy" decoding="async" width="390" height="844" onerror="this.onerror=null;this.src='/site/water.jpg"></div><h3>热水</h3><p>今日剩余 · 配额 · 记录</p></div>
+      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/shot_lock.jpg" loading="lazy" decoding="async" width="390" height="844" alt="门锁页" onerror="this.onerror=null;this.src='/site/shot_lock.jpg"></div><h3>门锁</h3><p>动态密码 · 蓝牙开锁</p></div>
+      <div class="shotcard"><div class="frame"><img src="https://cdn.jsdelivr.net/gh/smile-patrick/lodgehub-updates@c8eb00b266bd7da1327c6148e1270991005f0985/site/shot_me.jpg" loading="lazy" decoding="async" width="390" height="844" alt="我的页面" onerror="this.onerror=null;this.src='/site/shot_me.jpg"></div><h3>我的</h3><p>自动登录 · 个人资料</p></div>
     </div>
   </section>
 
